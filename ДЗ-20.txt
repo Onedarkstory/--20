@@ -1,0 +1,67 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        const int Size = 10;
+
+        int[,] matrix = new int[Size, Size];
+        Random random = new Random();
+
+        for (int i = 0; i < Size; i++)
+        {
+            for (int j = 0; j < Size; j++)
+            {
+                matrix[i, j] = random.Next(1, 101);
+            }
+        }
+
+        Console.WriteLine("Исходная матрица:");
+        for (int i = 0; i < Size; i++)
+        {
+            for (int j = 0; j < Size; j++)
+            {
+                Console.Write(matrix[i, j] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        int max = matrix[0, 0];
+        for (int i = 0; i < Size; i++)
+        {
+            for (int j = 0; j < Size; j++)
+            {
+                if (matrix[i, j] > max)
+                {
+                    max = matrix[i, j];
+                }
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Наибольший элемент: " + max);
+        Console.WriteLine();
+
+        for (int i = 0; i < Size; i++)
+        {
+            for (int j = 0; j < Size; j++)
+            {
+                if (matrix[i, j] == max)
+                {
+                    matrix[i, j] = 0;
+                }
+            }
+        }
+
+        Console.WriteLine("Полученная матрица:");
+        for (int i = 0; i < Size; i++)
+        {
+            for (int j = 0; j < Size; j++)
+            {
+                Console.Write(matrix[i, j] + " ");
+            }
+            Console.WriteLine();
+        }
+    }
+}
